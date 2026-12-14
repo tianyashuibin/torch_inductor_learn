@@ -1,0 +1,10 @@
+# Experiment outputs and TorchInductor debug artifacts
+/torch_compile_debug/
+/torch_compile_experiment/
+
+# Python caches
+__pycache__/
+*.py[cod]
+
+# macOS metadata
+.DS_Store
