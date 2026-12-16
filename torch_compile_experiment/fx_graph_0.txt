@@ -1,0 +1,9 @@
+graph():
+    %l_x_ : torch.Tensor [num_users=1] = placeholder[target=L_x_]
+    %l_w_ : torch.Tensor [num_users=1] = placeholder[target=L_w_]
+    %l_b_ : torch.Tensor [num_users=1] = placeholder[target=L_b_]
+    %y : [num_users=1] = call_function[target=operator.matmul](args = (%l_x_, %l_w_), kwargs = {})
+    %y_1 : [num_users=1] = call_function[target=operator.add](args = (%y, %l_b_), kwargs = {})
+    %y_2 : [num_users=1] = call_function[target=torch.relu](args = (%y_1,), kwargs = {})
+    %y_3 : [num_users=1] = call_function[target=operator.mul](args = (%y_2, 0.5), kwargs = {})
+    return (y_3,)
